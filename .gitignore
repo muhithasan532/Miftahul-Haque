@@ -6,3 +6,9 @@ node_modules
 storage/
 tsconfig.tsbuildinfo
 next-env.d.ts
+
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
