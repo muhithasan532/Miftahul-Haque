@@ -20,5 +20,8 @@ Next.js (App Router) · TypeScript · Tailwind CSS v4 · PostgreSQL · Drizzle O
 - Contact form: zod validation, honeypot, time trap, per-IP (hashed) rate limit.
 - Login is rate limited per IP and per email.
 
+## Connection pooling
+On a serverless host, point `DATABASE_URL` at Supabase's **transaction-mode** pooler (port `6543`). The session-mode pooler (port `5432`) pins a server connection per client and allows only 15 of them, which fails with `(EMAXCONNSESSION) max clients reached in session mode` once the platform runs more than a handful of instances. `src/db/index.ts` rewrites a Supabase pooler URL on port 5432 to 6543 automatically (opt out with `PG_POOLER_MODE=session`), keeps each instance pool small (`PG_POOL_MAX`, default 5 on serverless) and reuses the pool across warm invocations.
+
 ## Note on Supabase
 This project was built in a sandbox that provides PostgreSQL only, with no Supabase project credentials. The data layer is plain PostgreSQL via Drizzle, auth is cookie sessions, and uploaded files are stored on disk (`UPLOAD_DIR`) and served from `/api/media/*`. On a serverless host such as Vercel the disk is ephemeral, so set `DATABASE_URL` to a hosted Postgres (a Supabase database works) and move `src/lib/storage.ts` to Supabase Storage or another object store before deploying there.

@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
   homeSections,
@@ -35,20 +35,31 @@ const IMAGE_PREFIX: Record<string, string> = {
   "forma-gym-website": "mygymss",
 };
 
+let seeded = false;
 let seeding: Promise<void> | null = null;
 
 /** Idempotent first-run seeding. Never overwrites existing content. */
 export function ensureSeeded(): Promise<void> {
+  if (seeded) return Promise.resolve();
   if (!seeding) {
-    seeding = run().catch((err) => {
-      seeding = null;
-      throw err;
-    });
+    seeding = run()
+      .then(() => {
+        seeded = true;
+      })
+      .catch((err) => {
+        seeding = null;
+        throw err;
+      });
   }
   return seeding;
 }
 
 async function run() {
+  // Cheap marker check first: after the first run we never open a transaction,
+  // so ordinary requests don't hold a pooled connection while rendering.
+  const marker = await db.select({ key: siteContent.key }).from(siteContent).where(eq(siteContent.key, "_seeded")).limit(1);
+  if (marker.length) return;
+
   await db.transaction(async (tx) => {
     await tx.execute(sql`select pg_advisory_xact_lock(884412)`);
 
