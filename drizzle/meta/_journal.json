@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795627481042,
+      "tag": "0000_init_portfolio_cms",
+      "breakpoints": true
+    }
+  ]
+}
