@@ -54,7 +54,6 @@ export const CONTENT_FIELDS: ContentField[] = [
   t("hero", "hero.cta_primary_href", "Primary button link", "/work"),
   t("hero", "hero.cta_secondary_label", "Secondary button label", "Let's Talk"),
   t("hero", "hero.cta_secondary_href", "Secondary button link", "/contact"),
-  t("hero", "hero.caption", "Screenshot caption", "Real screenshots from my live and concept projects", "Shown beneath the hero collage."),
 
   // home extras
   t("homeExtras", "home.view_all_work", "“View all work” label", "View all work"),
