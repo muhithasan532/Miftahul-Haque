@@ -27,18 +27,18 @@ export default async function WorkPage() {
         <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">{c["workpage.intro"]}</p>
       </section>
 
-      <section className="wrap pb-24">
+      <section className="wrap pb-16 md:pb-24">
         {featured.length > 0 ? <ProjectShowcase projects={featured} labels={labels} /> : <p className="text-muted">{c["workpage.no_featured"]}</p>}
       </section>
 
       {archive.length > 0 && (
         <section className="border-t border-line bg-surface">
           <div className="wrap py-20 md:py-24">
-            <h2 className="display mb-10 text-3xl md:text-4xl">{c["workpage.archive_heading"]}</h2>
+            <h2 className="display mb-8 text-3xl md:text-4xl">{c["workpage.archive_heading"]}</h2>
             <ul className="border-t border-ink">
               {archive.map((p) => (
                 <li key={p.id} className="border-b border-line">
-                  <Link href={`/work/${p.slug}`} className="group grid items-center gap-6 py-8 md:grid-cols-12">
+                  <Link href={`/work/${p.slug}`} className="group grid items-center gap-6 py-8 md:grid-cols-12 md:py-10">
                     <div className="md:col-span-3">
                       {p.coverUrl && <Image src={p.coverUrl} alt={p.coverAlt || p.title} width={720} height={450} sizes="(min-width: 768px) 25vw, 100vw" className="h-auto w-full rounded-md border border-line" />}
                     </div>

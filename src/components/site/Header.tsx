@@ -14,7 +14,7 @@ export async function Header() {
         <div className="wrap flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-3" aria-label={`${c["site.name"]} — ${c["a11y.home_link"]}`}>
             <BrandMark url={c["site.logo_url"]} text={c["site.logo_text"]} />
-            <span className="text-[0.98rem] font-semibold tracking-tight">{c["site.name"]}</span>
+            <span className="font-[family-name:var(--font-wordmark)] text-[1.3rem] font-bold leading-none tracking-[-0.025em] md:text-[1.45rem]">{c["site.name"]}</span>
           </Link>
           <HeaderNav
             items={nav.map((n) => ({ label: n.label, href: n.href }))}

@@ -39,7 +39,7 @@ export const CONTENT_FIELDS: ContentField[] = [
   t("identity", "site.name", "Full name", "Miftahul Haque"),
   t("identity", "site.role", "Professional title", "Full-Stack Web Developer"),
   t("identity", "site.logo_text", "Logo monogram", "MH", "Two or three letters shown in the logo mark."),
-  u("identity", "site.url", "Public website URL", "https://miftah-three.vercel.app", "Used for canonical URLs, the sitemap and social sharing."),
+  u("identity", "site.url", "Public website URL", "https://miftahul-haque.vercel.app", "Used for canonical URLs, the sitemap and social sharing."),
   t("identity", "site.nav_cta_label", "Header button label", "Let's Talk"),
 
   // branding (set from SEO & Settings → Branding, not the plain text form)
@@ -61,6 +61,10 @@ export const CONTENT_FIELDS: ContentField[] = [
   t("homeExtras", "home.view_case_study", "“View case study” label", "View Case Study"),
   t("homeExtras", "home.visit_live", "“Visit live site” label", "Visit live site"),
   t("homeExtras", "home.skills_note", "Technologies note", "I choose tools by what a project needs, and I verify each one against real projects before listing it."),
+  t("homeExtras", "tech.ai_eyebrow", "AI workflow eyebrow", "Ways of working"),
+  t("homeExtras", "tech.ai_heading", "AI workflow heading", "AI-Assisted Engineering & Agentic Workflows"),
+  a("homeExtras", "tech.ai_body", "AI workflow text", "I use AI coding agents to explore codebases, plan multi-step tasks, implement changes, debug problems, and accelerate development workflows. I review generated code, verify functionality, and remain responsible for the final implementation."),
+  a("homeExtras", "tech.ai_items", "AI workflow skills", "Codebase exploration\nTask decomposition\nAgent-assisted implementation\nTool-assisted development\nDebugging\nRefactoring\nTest assistance\nCode review and validation\nGit-based change review", "One capability per line."),
 
   // about preview
   a("aboutPreview", "home.about.body", "Introduction text", "I'm a full-stack web developer based in Bangladesh, driven by the process of turning ideas into useful digital products.\n\nI enjoy solving problems through thoughtful design and custom development. My work covers frontend experiences, backend functionality, database integration, admin systems, and deployment.\n\nI primarily work with React and Next.js, while choosing supporting technologies according to what each project actually needs. I also work with WordPress and WooCommerce when they are the right fit.\n\nI believe a good website should not only look impressive. It should be useful, reliable, maintainable, and easy to manage.", "Separate paragraphs with a blank line."),

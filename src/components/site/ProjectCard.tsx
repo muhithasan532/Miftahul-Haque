@@ -1,12 +1,10 @@
 import Link from "next/link";
 import type { Project } from "@/db/schema";
 import { Reveal } from "./Reveal";
-import { Arrow, Shot, SmartLink, StatusBadge } from "./ui";
+import { Arrow, ItemIndex, Shot, SmartLink, StatusBadge } from "./ui";
 
 type Labels = { caseStudy: string; live: string; role?: string; technologies: string };
 type Variant = "feature" | "pair" | "split";
-
-const num = (i: number) => String(i + 1).padStart(2, "0");
 
 export function ProjectCard({
   project,
@@ -28,7 +26,7 @@ export function ProjectCard({
     <div className={feature ? "flex flex-col justify-center gap-6" : "mt-6"}>
       <div>
         <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="font-mono text-xs text-accent">{num(index)}</span>
+          <ItemIndex n={index + 1} />
           <span className="eyebrow !text-muted">{project.category}</span>
           <StatusBadge status={project.status} />
         </div>
@@ -57,7 +55,7 @@ export function ProjectCard({
           </ul>
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${feature ? "" : "mt-6"}`}>
         <Link href={href} className="group inline-flex items-center gap-2 text-[0.92rem] font-medium text-ink">
           <span className="link-underline">{labels.caseStudy}</span>
           <Arrow className="transition-transform group-hover:translate-x-1" />

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getContent, getProjectBySlug, getRelatedProjects, paragraphs, siteUrl } from "@/lib/data";
-import { Arrow, Shot, SmartLink, StatusBadge } from "@/components/site/ui";
+import { Arrow, ItemIndex, Shot, SmartLink, StatusBadge } from "@/components/site/ui";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { ContactCta } from "@/components/site/ContactCta";
 import { Reveal } from "@/components/site/Reveal";
@@ -92,7 +92,7 @@ export default async function CaseStudyPage({ params }: Props) {
               <ul className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
                 {features.map((f, i) => (
                   <li key={f.id} className="border-b border-r border-line p-7">
-                    <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
+                    <ItemIndex n={i + 1} />
                     <h3 className="mt-4 text-lg font-semibold tracking-tight">{f.title}</h3>
                     {f.description && <p className="mt-2 leading-relaxed text-muted">{f.description}</p>}
                   </li>
@@ -120,7 +120,7 @@ export default async function CaseStudyPage({ params }: Props) {
                     <ul className="mt-2 space-y-3">
                       {s.items.map((it, i) => (
                         <li key={i} className="flex gap-4 border-b border-line pb-3 text-[1.02rem] leading-relaxed text-[#3a3d44]">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />{it}
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink/25" aria-hidden />{it}
                         </li>
                       ))}
                     </ul>

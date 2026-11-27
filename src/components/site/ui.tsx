@@ -41,11 +41,21 @@ export function SectionHeading({ eyebrow, title, description, className = "", ch
   );
 }
 
+/** One restrained numbering style for the whole site (no decorative blue digits). */
+export function ItemIndex({ n, className = "" }: { n: number; className?: string }) {
+  return (
+    <span className={`inline-flex items-center gap-2 font-mono text-[0.7rem] tracking-[0.12em] text-muted ${className}`}>
+      <span className="h-px w-4 bg-line" aria-hidden />
+      {String(n).padStart(2, "0")}
+    </span>
+  );
+}
+
 export function StatusBadge({ status }: { status: string }) {
   const live = /live/i.test(status);
   return (
     <span className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink">
-      <span className={`h-1.5 w-1.5 rounded-full ${live ? "bg-emerald-500" : "bg-accent"}`} />
+      <span className={`h-1.5 w-1.5 rounded-full ${live ? "bg-emerald-500" : "bg-ink/30"}`} />
       {status}
     </span>
   );

@@ -114,7 +114,7 @@ export function cvInfo(c: Content) {
 }
 
 export const paragraphs = (text: string) => text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
-export const lines = (text: string) => text.split("\n").map((p) => p.trim()).filter(Boolean);
+export const lines = (text: string) => text.split(/\r?\n/).map((p) => p.trim()).filter(Boolean);
 
 export function siteUrl(c: Content) {
   return (c["site.url"] || "http://localhost:3000").replace(/\/$/, "");

@@ -54,10 +54,10 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
-      <HeroSection c={c} services={services} />
+      <HeroSection c={c} />
 
       {work && (
-        <section id="work" className="wrap section-pad">
+        <section id="work" className="wrap pb-16 pt-10 md:pb-24 md:pt-14">
           <SectionIntro eyebrow={work.eyebrow} title={work.title} className="mb-6" />
           {work.description && (
             <p className="mb-12 max-w-3xl border-l-2 border-accent/40 pl-5 text-[1.02rem] leading-relaxed text-muted md:mb-16">
@@ -74,7 +74,7 @@ export default async function HomePage() {
       )}
 
       {capabilities && <CapabilitiesSection s={capabilities} items={services} />}
-      {technologies && <TechnologiesSection s={technologies} groups={groups} note={c["home.skills_note"]} />}
+      {technologies && <TechnologiesSection s={technologies} groups={groups} note={c["home.skills_note"]} c={c} />}
       {processSection && <ProcessSection s={processSection} steps={process} />}
       {about && <AboutSection s={about} c={c} />}
       {contact && (

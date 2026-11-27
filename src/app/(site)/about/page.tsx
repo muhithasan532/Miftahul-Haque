@@ -3,6 +3,7 @@ import { getContent, getProcess, getSkillGroups, paragraphs } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 import { ContactCta } from "@/components/site/ContactCta";
 import { Reveal } from "@/components/site/Reveal";
+import { ItemIndex } from "@/components/site/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -28,8 +29,8 @@ export default async function AboutPage() {
         {blocks.map((b) => (
           <Reveal key={b.n}>
             <div className="grid gap-6 border-b border-line py-12 md:grid-cols-12 md:py-16">
-              <div className="flex items-baseline gap-4 md:col-span-4">
-                <span className="font-mono text-xs text-accent">{String(b.n).padStart(2, "0")}</span>
+              <div className="flex items-start gap-4 md:col-span-4">
+                <ItemIndex n={b.n} className="mt-1.5 shrink-0" />
                 <h2 className="text-2xl font-semibold tracking-tight">{b.heading}</h2>
               </div>
               <div className="prose-mh text-[1.06rem] md:col-span-7 md:col-start-6">
@@ -59,7 +60,7 @@ export default async function AboutPage() {
         <ol className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {process.map((p, i) => (
             <li key={p.id} className="border-t border-ink pt-5">
-              <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <ItemIndex n={i + 1} />
               <h3 className="mt-3 text-xl font-semibold tracking-tight">{p.title}</h3>
               <p className="mt-2 max-w-xs leading-relaxed text-muted">{p.description}</p>
             </li>
