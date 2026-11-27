@@ -17,7 +17,7 @@ export default async function HomeAdminPage() {
     <>
       <PageHeader title="Home Page" description="Edit the hero, section headings and homepage labels. Reorder or hide whole sections below. Individual cards live under Projects, Services, Skills and Working Process." />
       <div className="space-y-6">
-        <ContentEditor groups={["hero", "homeExtras", "aboutPreview", "contactCta"]} sticky={false} />
+        <ContentEditor groups={["hero", "homeExtras", "aboutPreview", "contactCta"]} />
         <Card title="Section order, visibility and headings" description="The hero always comes first. Use the arrows to reorder sections and untick “Visible” to hide one. The contact section's title and text double as its headline.">
           <AdminForm action={saveHomeSections} sticky={false} submitLabel="Save sections">
             <RepeaterEditor
