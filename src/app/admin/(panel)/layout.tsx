@@ -7,6 +7,8 @@ import { getContent } from "@/lib/data";
 import { LOGO_URL_KEY } from "@/lib/content-registry";
 import { ensureSeeded } from "@/lib/seed";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { VersionGuard } from "@/components/admin/VersionGuard";
+import { buildId } from "@/lib/build-id";
 import { logout } from "../login/actions";
 
 export default async function PanelLayout({ children }: { children: ReactNode }) {
@@ -29,6 +31,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   ];
   return (
     <AdminShell links={links} email={admin.email} logout={logout} logoUrl={c[LOGO_URL_KEY]} monogram={c["site.logo_text"]}>
+      <VersionGuard build={buildId()} />
       {children}
     </AdminShell>
   );
